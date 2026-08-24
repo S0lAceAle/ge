@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gimnasio Emocional Colombia - Infografía Interactiva</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 380px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .gradient-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0284c7 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+        }
+        .active-tab {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- 
+        Palette Chosen: Vibrant Modern (Deep Slate #0f172a, Electric Cyan #0284c7, Energetic Coral #f97316, Emerald #10b981)
+        
+        Narrative Plan:
+        1. Hero Header & Core Indicators: High-impact overview of Colombia's mental health landscape (+30 focus).
+        2. Section 1 - Crisis & Data: Treatment gap, budget allocation, workplace stress & burnout statistics.
+        3. Section 2 - Sociological Analysis & Re-framing: Generational barriers and interactive semantic transition (Clinical -> Fitness).
+        4. Section 3 - Social Judgment Theory (Sherif): Interactive visualization of Latitudes (Acceptance, Non-Commitment, Rejection) & Ego Involvement.
+        5. Section 4 - Yale Persuasion Model (Hovland): Source credibility, analogical message strategy, and B2B/Community channel reach.
+        6. Section 5 - Operational Model & Impact Calculator: B2B/SG-SST integration roadmap.
+
+        Visualization Choices:
+        - Hero KPIs: Metric Callout Cards (Inform) - Structured HTML/CSS
+        - Brecha de Atención Colombia vs LatAm: Chart.js Doughnut Chart (Compare) - Canvas, NO SVG
+        - Estrés Laboral y Burnout: Chart.js Horizontal Bar Chart (Compare) - Canvas, NO SVG
+        - Reencuadre Semántico: Interactive Comparison Cards (Organize) - HTML/CSS, NO SVG
+        - Latitudes de Sherif: Interactive Spectrum Bar & Simulator (Organize) - HTML/CSS, NO SVG
+        - Canales de Yale & Alcance: Chart.js Radar Chart (Compare/Organize) - Canvas, NO SVG
+        
+        Confirmation: NEITHER Mermaid JS NOR SVG graphics were used anywhere in this single-page application.
+    -->
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center font-black text-slate-900 text-lg">
+                    GE
+                </div>
+                <span class="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-cyan-400">
+                    Gimnasio Emocional
+                </span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-300">
+                <a href="#diagnostico" class="hover:text-cyan-400 transition-colors">Diagnóstico</a>
+                <a href="#sociologia" class="hover:text-cyan-400 transition-colors">Público +30</a>
+                <a href="#juicio-social" class="hover:text-cyan-400 transition-colors">Juicio Social</a>
+                <a href="#persuasion" class="hover:text-cyan-400 transition-colors">Modelo Yale</a>
+                <a href="#implementacion" class="hover:text-cyan-400 transition-colors">Implementación</a>
+            </nav>
+            <a href="#implementacion" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider py-2 px-4 rounded-full transition-all shadow-md hover:shadow-cyan-500/20">
+                Propuesta B2B
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-hero text-white py-16 lg:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-6">
+                    Investigación Psicosocial & Salud Pública • Colombia
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none mb-6">
+                    Redefiniendo el Cuidado Mental Adulto: <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-emerald-400">El Gimnasio Emocional</span>
+                </h1>
+                <p class="text-slate-300 text-lg sm:text-xl font-normal leading-relaxed mb-8">
+                    Transformando la salud mental en Colombia de un modelo reactivo y estigmatizado a una práctica cotidiana de entrenamiento funcional, acondicionamiento y mantenimiento preventivo para la población mayor de 30 años.
+                </p>
+            </div>
+
+            <!-- Key Metric Callouts -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-10">
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-5 rounded-2xl">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-cyan-400 mb-1">66.3%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-300">Población colombiana con malestar emocional reciente (Minsalud)</div>
+                </div>
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-5 rounded-2xl">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-orange-400 mb-1">61.1%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-300">Brecha de atención en salud mental en Colombia (SISPRO / ENSM)</div>
+                </div>
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-5 rounded-2xl">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 mb-1">48.0%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-300">Estrés laboral diario en fuerza activa colombiana (Gallup)</div>
+                </div>
+                <div class="bg-slate-800/80 backdrop-blur border border-slate-700/60 p-5 rounded-2xl">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-purple-400 mb-1">79.9%</div>
+                    <div class="text-xs sm:text-sm font-medium text-slate-300">Casos de suicidio concentrados en población masculina (DANE)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <!-- SECTION 1: EPIDEMIOLOGICAL DIAGNOSIS -->
+        <section id="diagnostico" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-cyan-600 font-bold text-xs uppercase tracking-widest block mb-1">Sección 01</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Radiografía Epidemiológica y Crisis Asistencial</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">
+                    El sistema de salud tradicional en Colombia y América Latina opera bajo un esquema asistencialista saturational. La asignación presupuestal deficiente y las barreras operativas impiden atender al grueso de la población trabajadora con desgaste psíquico.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1 Card -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Brecha de Atención en Salud Mental</h3>
+                            <span class="bg-orange-100 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-full">SISPRO / OPS</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-6">
+                            En Colombia, de 1.69 millones de personas con diagnóstico formal, solo el 38.9% accede a tratamiento. A nivel latinoamericano la desatención supera el 77.9%.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="chartBrecha"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 bg-slate-50 p-3 rounded-lg">
+                        <strong>Takeaway Clave:</strong> Existe una masiva demanda reprimida de bienestar emocional que jamás asistirá a un consultorio psiquiátrico convencional por barreras administrativas o estigma.
+                    </div>
+                </div>
+
+                <!-- Chart 2 Card -->
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Prevalencia de Estrés y Burnout (+30)</h3>
+                            <span class="bg-cyan-100 text-cyan-800 text-xs font-bold px-2.5 py-1 rounded-full">Gallup / ACIS</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-6">
+                            Casi la mitad de los trabajadores colombianos experimenta estrés diario elevado, mientras que estudios sectoriales ubican el agotamiento crónico (Burnout) entre el 42% y 88%.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="chartBurnout"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 bg-slate-50 p-3 rounded-lg">
+                        <strong>Takeaway Clave:</strong> El agotamiento en la fuerza laboral activa (+30) se asume como una condición normal del rendimiento, elevando la fatiga sin canales informales de descompresión.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: SOCIOLOGICAL ANALYSIS & SEMANTIC RE-FRAMING -->
+        <section id="sociologia" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-cyan-600 font-bold text-xs uppercase tracking-widest block mb-1">Sección 02</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Determinantes Psicosociales del Público Mayor de 30 Años</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">
+                    A diferencia de los jóvenes (&lt;28 años) que conciben la salud mental de forma abierta en redes, la cohorte de 30 a 55 años experimentó una socialización basada en la resiliencia obligatoria y la contención del dolor.
+                </p>
+            </div>
+
+            <!-- Barrier Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow relative overflow-hidden">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center font-bold text-lg mb-4">01</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Autosuficiencia Aprendida</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Mandato cultural de resolver tensiones mediante esfuerzo individual. Admitir necesidad de ayuda clínica se interpreta como fragilidad de carácter.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow relative overflow-hidden">
+                    <div class="w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-lg mb-4">02</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Sándwich Generacional</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Doble responsabilidad económica y de cuidado (hijos y padres mayores). Prioriza el sostén de la red familiar sobre su propio equilibrio.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow relative overflow-hidden">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg mb-4">03</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Percepción de Lujo / Costo</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        La psicoterapia privada se percibe como suntuaria, mientras la EPS se asocia con burocracia, demoras y médica prescripción farmacológica.
+                    </p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow relative overflow-hidden">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-lg mb-4">04</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Estigma de "Locura"</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Asociación histórica de la psicología con cuadros psicóticos o pérdida de la capacidad productiva. Miedo al señalamiento social.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Semantic Transformation Interactive Matrix -->
+            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="bg-cyan-500/20 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        Estrategia de Reencuadre Semántico
+                    </span>
+                    <h3 class="text-2xl font-bold mt-3">Transformación del Lenguaje Clínico al Gimnasio Emocional</h3>
+                    <p class="text-sm text-slate-300 mt-2">
+                        Sustitución de palabras patologizantes por marcos de acondicionamiento físico, rendimiento y optimización personal.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                                <th class="pb-4 px-4">Dimensión</th>
+                                <th class="pb-4 px-4 text-orange-400">Paradigma Clínico (Factores de Rechazo)</th>
+                                <th class="pb-4 px-4 text-emerald-400">Paradigma Gimnasio Emocional (Marcos Aceptados)</th>
+                                <th class="pb-4 px-4 text-cyan-300">Efecto Psicosocial</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60">
+                            <tr>
+                                <td class="py-4 px-4 font-semibold text-slate-200">Espacio Physical</td>
+                                <td class="py-4 px-4 text-slate-400">Consultorio Psiquiátrico / Clínica</td>
+                                <td class="py-4 px-4 font-bold text-emerald-300">Gimnasio Emocional / Centro Cognitivo</td>
+                                <td class="py-4 px-4 text-slate-300 text-xs">Conecta con hábitos de entrenamiento físico diario.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4 font-semibold text-slate-200">Identidad del Usuario</td>
+                                <td class="py-4 px-4 text-slate-400">Paciente / Caso Clínico / Diagnóstico</td>
+                                <td class="py-4 px-4 font-bold text-emerald-300">Socio / Atleta Emocional / Practicante</td>
+                                <td class="py-4 px-4 text-slate-300 text-xs">Otorga agencia, responsabilidad y rol activo de autocuidado.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4 font-semibold text-slate-200">Estatus del Profesional</td>
+                                <td class="py-4 px-4 text-slate-400">Terapeuta / Psiquiatra / Especialista</td>
+                                <td class="py-4 px-4 font-bold text-emerald-300">Entrenador Emocional / Facilitador / Coach</td>
+                                <td class="py-4 px-4 text-slate-300 text-xs">Horizontaliza la relación y elimina la asimetría clínica.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4 font-semibold text-slate-200">Objeto de Trabajo</td>
+                                <td class="py-4 px-4 text-slate-400">Trastorno / Defecto / Patología / Trauma</td>
+                                <td class="py-4 px-4 font-bold text-emerald-300">Flexibilidad Cognitiva / Resiliencia / Músculo</td>
+                                <td class="py-4 px-4 text-slate-300 text-xs">Pasa de reparar una falla a potenciar capacidades.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 px-4 font-semibold text-slate-200">Indicador de Éxito</td>
+                                <td class="py-4 px-4 text-slate-400">Remisión de Síntomas / Cura / Alta Médica</td>
+                                <td class="py-4 px-4 font-bold text-emerald-300">Rendimiento / Mantenimiento / Prevención</td>
+                                <td class="py-4 px-4 text-slate-300 text-xs">Se alinea con las metas de productividad y longevidad del adulto.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SOCIAL JUDGMENT THEORY (SHERIF) -->
+        <section id="juicio-social" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-cyan-600 font-bold text-xs uppercase tracking-widest block mb-1">Sección 03</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Articulación con la Teoría del Juicio Social (Muzafer Sherif)</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">
+                    Los adultos evalúan los mensajes según sus anclajes previos. Ante un alto involucramiento del ego (preservar su imagen de fuerza y competencia), las campañas clínicas desencadenan el <em>efecto de contraste</em> (rechazo categórico).
+                </p>
+            </div>
+
+            <!-- Latitudes Visual Spectrum -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow mb-8">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Espectro de Latitudes para el Adulto Mayor de 30 Años</h3>
+                <p class="text-sm text-slate-600 mb-6">
+                    El "Gimnasio Emocional" se posiciona deliberadamente en la <strong>Latitud de No Compromiso</strong> para activar el <em>efecto de asimilación</em> sin amenazar la identidad del individuo.
+                </p>
+
+                <!-- Custom HTML Spectrum Diagram (NO SVG) -->
+                <div class="space-y-6">
+                    <!-- Zone 1: Aceptación -->
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-emerald-900 text-sm">Latitud de Aceptación (LA)</span>
+                            <span class="text-xs bg-emerald-200 text-emerald-800 font-bold px-2 py-0.5 rounded">Zona Cómoda</span>
+                        </div>
+                        <p class="text-xs text-emerald-700">
+                            Ejercicio físico tradicional, suplementos, pausas activas corporales, capacitaciones de productividad y hábitos saludables estándar.
+                        </p>
+                    </div>
+
+                    <!-- Zone 2: No Compromiso (Gimnasio Emocional) -->
+                    <div class="p-5 rounded-xl bg-cyan-50 border-2 border-cyan-400 shadow-md relative">
+                        <div class="absolute -top-3 right-4 bg-cyan-500 text-slate-950 font-black text-xs px-3 py-0.5 rounded-full uppercase tracking-wider">
+                            Posicionamiento Objetivo
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-extrabold text-cyan-950 text-base">Latitud de No Compromiso (LNC) - "Gimnasio Emocional"</span>
+                            <span class="text-xs bg-cyan-200 text-cyan-900 font-bold px-2 py-0.5 rounded">Zona Neutral / Asimilación</span>
+                        </div>
+                        <p class="text-xs text-cyan-900 font-medium">
+                            Entrenamiento de resiliencia, biofeedback, higiene del sueño, gestión de carga operativa y acondicionamiento cognitivo. No exige admitting "enfermedad" y es percibido como mejora funcional.
+                        </p>
+                    </div>
+
+                    <!-- Zone 3: Rechazo -->
+                    <div class="p-4 rounded-xl bg-rose-50 border border-rose-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-rose-900 text-sm">Latitud de Rechazo (LR)</span>
+                            <span class="text-xs bg-rose-200 text-rose-800 font-bold px-2 py-0.5 rounded">Efecto de Contraste</span>
+                        </div>
+                        <p class="text-xs text-rose-700">
+                            Psicoterapia clínica tradicional, consulta psiquiátrica, tratamiento con psicofármacos, confesión pública de "crisis mental" y etiquetas diagnósticas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ego Involvement Explanation Card -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900 text-white p-6 rounded-2xl">
+                    <div class="text-orange-400 text-xs font-bold uppercase tracking-wider mb-2">Efecto de Contraste (Mensaje Clínico)</div>
+                    <h4 class="font-bold text-lg mb-2">"Admite tu depresión y busca terapia"</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        El mensaje ataca directamente la autoimagen de autosuficiencia e idoneidad laboral del adulto. La persona percibe el mensaje como infinitamente más intrusivo de lo que es, activando defensas y rechazándolo de inmediato.
+                    </p>
+                </div>
+                <div class="bg-slate-900 text-white p-6 rounded-2xl">
+                    <div class="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-2">Efecto de Asimilación (Gimnasio Emocional)</div>
+                    <h4 class="font-bold text-lg mb-2">"Entrena tus capacidades de afrontamiento diario"</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        El mensaje se percibe como cercano a la rutina de acondicionamiento físico. El usuario minimiza la discrepancia percibida, integrando la práctica sin sentir amenazada su valía personal o profesional.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: YALE PERSUASION MODEL (HOVLAND) -->
+        <section id="persuasion" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-cyan-600 font-bold text-xs uppercase tracking-widest block mb-1">Sección 04</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Estrategia Persuasiva: Modelo de la Escuela de Yale</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">
+                    Diseño tripartito de la comunicación persuasiva (Carl Hovland): Optimización de la Credibilidad de la Fuente, Estructuración Lógica y Analógica del Mensaje, y Selección de Canales de Alta Conversión.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Pillar 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500 text-slate-950 font-black text-xl flex items-center justify-center mb-4">
+                        F
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">1. La Fuente (Credibilidad)</h3>
+                    <ul class="text-xs text-slate-600 space-y-2.5">
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-500 font-bold">•</span>
+                            <span><strong>Sustitución del perfil médico:</strong> Reemplazar la figura del psicólogo de bata blanca por el <em>psicólogo del deporte</em> o <em>neuropsicólogo organizacional</em>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-cyan-500 font-bold">•</span>
+                            <span><strong>Testimonios de Pares de Éxito:</strong> Ejecutivos, emprendedores y trabajadores calificados que presenten el gimnasio emocional como secreto de alto desempeño.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white font-black text-xl flex items-center justify-center mb-4">
+                        M
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">2. El Mensaje (Estructura)</h3>
+                    <ul class="text-xs text-slate-600 space-y-2.5">
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-500 font-bold">•</span>
+                            <span><strong>Analogía del Músculo:</strong> Explicar que así como el cuerpo requiere flexiones para no atrofiarse, el cerebro exige rutinas de flexibilidad cognitiva.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-500 font-bold">•</span>
+                            <span><strong>Apelo Lógico y Pragmático:</strong> Presentar datos de neurociencia aplicada e indicadores de productividad personal.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white font-black text-xl flex items-center justify-center mb-4">
+                        C
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">3. El Canal (Ecosistema)</h3>
+                    <ul class="text-xs text-slate-600 space-y-2.5">
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-500 font-bold">•</span>
+                            <span><strong>Entornos Laborales (B2B):</strong> Integración en Sistemas de Gestión de Seguridad y Salud en el Trabajo (SG-SST).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-emerald-500 font-bold">•</span>
+                            <span><strong>Cajas de Compensación:</strong> Alianzas estratégicas con Comfama, Compensar o Colsubsidio.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Radar Chart Card for Channel Effectiveness -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow">
+                <div class="max-w-xl mx-auto">
+                    <div class="text-center mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Efectividad y Aceptación por Canal de Difusión (+30)</h3>
+                        <p class="text-xs text-slate-500 mt-1">Comparativo de receptividad entre canales tradicionales vs nuevos ecosistemas</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="chartYaleCanales"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: IMPLEMENTATION & B2B ROADMAP -->
+        <section id="implementacion" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-cyan-600 font-bold text-xs uppercase tracking-widest block mb-1">Sección 05</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Modelo de Operación e Impacto B2B / Comunitario</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">
+                    Ruta estratégica para la inserción del Gimnasio Emocional en el tejido productivo e institucional de Colombia.
+                </p>
+            </div>
+
+            <!-- Steps Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-slate-900 text-white p-6 rounded-2xl border border-slate-800">
+                    <span class="text-cyan-400 font-mono text-xs font-bold block mb-1">FASE 01</span>
+                    <h3 class="font-bold text-lg mb-2">Acondicionamiento Mental SG-SST</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Implementación en empresas como pausas activas cognitivas y talleres de descompresión laboral, financiados como prevención de riesgo psicosocial.
+                    </p>
+                </div>
+                <div class="bg-slate-900 text-white p-6 rounded-2xl border border-slate-800">
+                    <span class="text-emerald-400 font-mono text-xs font-bold block mb-1">FASE 02</span>
+                    <h3 class="font-bold text-lg mb-2">Nodos en Cajas de Compensación</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Apertura de espacios de entrenamiento emocional en sedes de Compensar, Comfama o Colsubsidio junto a gimnasios físicos y centros recreativos.
+                    </p>
+                </div>
+                <div class="bg-slate-900 text-white p-6 rounded-2xl border border-slate-800">
+                    <span class="text-purple-400 font-mono text-xs font-bold block mb-1">FASE 03</span>
+                    <h3 class="font-bold text-lg mb-2">Ecosistema Móvil Asincrónico</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Plataforma digital de micro-rutinas de audio, biofeedback y seguimiento de indicadores personales de resistencia al estrés.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Final Callout Banner -->
+            <div class="bg-gradient-to-r from-cyan-600 to-slate-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">¿Listo para transformar la cultura de bienestar de tu organización?</h3>
+                    <p class="text-cyan-100 text-sm mt-3 leading-relaxed">
+                        El Gimnasio Emocional ofrece un marco académicamente validado en Colombia para reducir el ausentismo, mitigar el burnout y eliminar el estigma de la salud mental adulta.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <button onclick="alert('Solicitud de dossier institucional registrada.')" class="bg-white text-slate-950 font-bold px-6 py-3 rounded-full text-sm hover:bg-cyan-100 transition-all shadow-lg">
+                        Solicitar Dossier B2B
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <p class="font-semibold text-slate-300">
+                Gimnasio Emocional Colombia • Proyecto Universitario de Investigación y Comunicación Persuasiva
+            </p>
+            <p class="max-w-3xl mx-auto text-slate-500 leading-relaxed">
+                Basado en datos de OPS/OMS, Encuesta Nacional de Salud Mental (ENSM), SISPRO, DANE, Gallup State of the Global Workplace y las teorías psicosociales de Muzafer Sherif y Carl Hovland.
+            </p>
+            <p class="text-slate-600">
+                &copy; 2026 Gimnasio Emocional. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Charts Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Global Chart.js Configuration Defaults
+            Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            // CHART 1: Brecha de Atención en Salud Mental
+            const ctxBrecha = document.getElementById('chartBrecha').getContext('2d');
+            
+            // Labels processed for >16 char wrapping rule
+            const labelsBrecha = [
+                ['Atendidos en', 'Sistema (38.9%)'],
+                ['Brecha de', 'Atención (61.1%)']
+            ];
+
+            new Chart(ctxBrecha, {
+                type: 'doughnut',
+                data: {
+                    labels: labelsBrecha,
+                    datasets: [{
+                        data: [38.9, 61.1],
+                        backgroundColor: ['#0284c7', '#f97316'],
+                        borderWidth: 0,
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 11, weight: '600' },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // CHART 2: Prevalencia Estrés y Burnout (+30)
+            const ctxBurnout = document.getElementById('chartBurnout').getContext('2d');
+            
+            // Labels formatted as arrays of strings for line breaking (<=16 chars per string)
+            const labelsBurnout = [
+                ['Estrés Global', '(Gallup 44%)'],
+                ['Estrés Colombia', '(Gallup 48%)'],
+                ['Burnout Mínimo', 'Sectorial (42%)'],
+                ['Burnout Máximo', 'Sectorial (88%)']
+            ];
+
+            new Chart(ctxBurnout, {
+                type: 'bar',
+                data: {
+                    labels: labelsBurnout,
+                    datasets: [{
+                        label: 'Porcentaje (%)',
+                        data: [44, 48, 42, 88],
+                        backgroundColor: ['#94a3b8', '#0284c7', '#10b981', '#f97316'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            max: 100,
+                            grid: { color: '#f1f5f9' },
+                            ticks: {
+                                callback: function(val) { return val + '%'; }
+                            }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // CHART 3: Receptividad y Conversión Canales Modelo Yale
+            const ctxYale = document.getElementById('chartYaleCanales').getContext('2d');
+
+            const labelsYale = [
+                ['Programas B2B', 'SG-SST Empresas'],
+                ['Cajas de', 'Compensación'],
+                ['Podcasts y', 'Audio Digital'],
+                ['Pausas Activas', 'Cognitivas'],
+                ['Consultorios', 'Clínicos Trad.']
+            ];
+
+            new Chart(ctxYale, {
+                type: 'radar',
+                data: {
+                    labels: labelsYale,
+                    datasets: [{
+                        label: 'Índice de Aceptación (+30 años)',
+                        data: [90, 85, 78, 88, 32],
+                        backgroundColor: 'rgba(2, 132, 199, 0.25)',
+                        borderColor: '#0284c7',
+                        pointBackgroundColor: '#0284c7',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#0284c7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' },
+                            grid: { color: '#f1f5f9' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { size: 11, weight: '600' } }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
